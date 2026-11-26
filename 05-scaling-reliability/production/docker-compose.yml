@@ -24,7 +24,10 @@ services:
       - ENVIRONMENT=demo
       - PORT=8000
     env_file:
-      - .env.local
+      # .env.local bị .gitignore → repo vừa clone không có file này.
+      # required: false để `compose up` không lỗi khi thiếu file.
+      - path: .env.local
+        required: false
     depends_on:
       redis:
         condition: service_healthy
